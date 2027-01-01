@@ -1,0 +1,44 @@
+!pip install reportlab -q
+
+from reportlab.pdfgen import canvas
+from google.colab import files
+
+pdf = canvas.Canvas("sample_study_material.pdf")
+
+content = [
+("Artificial Intelligence", [
+"Artificial Intelligence enables computers to perform",
+"tasks that normally require human intelligence.",
+"Machine learning is a subset of artificial intelligence.",
+"Deep learning uses neural networks to learn patterns.",
+"AI is used in education, healthcare and automation."
+]),
+("Natural Language Processing", [
+"Natural Language Processing is commonly called NLP.",
+"NLP helps computers understand human language.",
+"Chatbots use NLP to communicate with people.",
+"Text extraction converts PDF content into readable text."
+]),
+("Text Chunking", [
+"Text chunking divides large documents into smaller pieces.",
+"Each chunk contains a manageable amount of text.",
+"Chunk overlap preserves context between consecutive chunks.",
+"These chunks can be converted into numerical embeddings."
+])
+]
+
+for heading, lines in content:
+pdf.setFont("Helvetica-Bold", 18)
+pdf.drawString(50, 780, heading)
+pdf.setFont("Helvetica", 12)
+
+y = 740  
+for line in lines:  
+    pdf.drawString(50, y, line)  
+    y -= 30  
+
+pdf.showPage()
+
+pdf.save()
+
+files.download("sample_study_material.pdf") give me pdf
